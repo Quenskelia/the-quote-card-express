@@ -6,13 +6,13 @@ const elements = {
 
 };
 
+ 
 async function getRandomImage() {
-    const client_id = "";
-    const endpoint = `https://api.unsplash.com/photos/random/?client_id=${client_id}`;
+    const endpoint = "http://localhost:8080/api/v1/getRandomImage";
     try {
         const response = await fetch(endpoint);
         const returnedData = await response.json()
-        const recievedPhotoUrl = returnedData.urls.regular;
+        const recievedPhotoUrl = returnedData.data;
 
         const imgDiv = document.querySelector(".background-img");
         imgDiv.style.backgroundImage = `url(${recievedPhotoUrl})`;
@@ -20,8 +20,11 @@ async function getRandomImage() {
         console.error(error);
     
     }
+    
 }
+
 getRandomImage();
+
 
 /*const quotes =[
     {
